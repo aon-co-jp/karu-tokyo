@@ -15,6 +15,8 @@
 
 - `/` — TOP
 - `/tourism` — 軽井沢・AKIRUNO-CITY・東京の観光とリモートワークのご紹介
+- `/lifestyle` — 郊外暮らし・住まい・AUDIO・映画(不動産・工務店・保険・
+  自動車/バイク・アンプ/スピーカー/DDC/USB-DAC売買/レンタル・貿易/文化交流)
 - `/industry` — IT・AI・AUDIO・貿易産業のご紹介
 - `/healthz` — ヘルスチェック
 
@@ -31,8 +33,18 @@ VPS上で`cargo build --release`、systemdサービス化、`127.0.0.1:4300`に�
 
 ## HANDOFF
 
+- **2026-07-17 本番HTTPS公開完了**: DNS(ValueDomain、AレコードをConoHa
+  `160.251.237.162`へ設定)反映後、certbot証明書取得(webroot方式)、
+  443番vhost追加。**初回のcertbot実行はnginx側に
+  `/.well-known/acme-challenge/`のlocationが無く、Rustバックエンドへ
+  プロキシされ404で失敗**——aon.tokyo/aon.co.jpのセットアップ時と
+  同じ既知の落とし穴。webroot用locationを追加後、証明書取得成功。
+  VPS自身から`curl https://karu.tokyo/`で200・正しいタイトルを確認済み
+  (外部の一部パブリックDNSはまだキャッシュ反映中)。
+- **2026-07-17 lifestyle ページ追加**: 「郊外でオーディオ・映画を
+  楽しみながらリモートワーク」というaon.tokyoと同種のイメージを
+  `/lifestyle`ページとして追加(不動産・工務店・保険・自動車/バイク・
+  オーディオ機器売買/レンタル・貿易/文化交流)。
 - **2026-07-17 新規作成**: aruaru-tokyo-server/aon-tokyoと同じ構成でゼロから新設。
   ローカル(WSL Ubuntu)で`cargo build`成功、実バイナリを起動し`/`・
   `/tourism`・`/industry`・`/healthz`すべて200を確認済み。
-  次にすべきこと: (1) GitHubへの初回push、(2) VPSへのデプロイ
-  (systemdユニット追加、nginx vhost追加、karu.tokyoのDNS設定確認)。
